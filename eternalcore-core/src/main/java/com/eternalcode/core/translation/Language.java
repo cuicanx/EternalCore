@@ -5,7 +5,8 @@ import java.util.Locale;
 public enum Language {
 
     EN("en_us"),
-    PL("pl_pl");
+    PL("pl_pl"),
+    ZH("zh_cn");
 
     private final String lang;
 

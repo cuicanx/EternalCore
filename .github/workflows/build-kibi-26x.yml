@@ -1,0 +1,48 @@
+name: Build EternalCore 26.x ZH (kibi fork)
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Branch or tag to build"
+        required: false
+        default: "master"
+  push:
+    branches: ["master"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.ref || github.ref }}
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: gradle
+
+      - name: Build shadowJar
+        run: ./gradlew :eternalcore-plugin:shadowJar --no-daemon --stacktrace --no-configuration-cache
+        env:
+          GRADLE_OPTS: "-Dorg.gradle.jvmargs=-Xmx3g"
+
+      - name: Verify jar
+        run: |
+          ls -lh eternalcore-plugin/build/libs/
+          md5sum eternalcore-plugin/build/libs/*.jar
+          echo "=== ZH classes in jar ==="
+          unzip -l eternalcore-plugin/build/libs/*.jar | grep -E "ZHTranslation|ZHArgumentMessages|ZHPingMessages" | head -10
+
+      - name: Upload jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: EternalCore-263-ZH-kibi
+          path: eternalcore-plugin/build/libs/*.jar
+          if-no-files-found: error
+          retention-days: 90
