@@ -12,7 +12,7 @@ public class TranslationConfig extends OkaeriConfig implements TranslationSettin
     @Comment({
         "# Server Language Configuration",
         "# Choose the language that will be used across the entire server",
-        "# Available options: EN (English), PL (Polish)",
+        "# Available options: EN (English), PL (Polish), ZH (简体中文)",
     })
     public Language language = Language.EN;
 }
