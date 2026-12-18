@@ -1,7 +1,7 @@
 package com.eternalcode.core.feature.joinmessage.messages;
 
 import com.eternalcode.core.feature.joinmessage.messages.ENJoinMessage;
-import com.eternalcode.core.libs.com.eternalcode.multification.bukkit.notice.BukkitNotice;
+import com.eternalcode.multification.bukkit.notice.BukkitNotice;
 import java.util.List;
 import org.bukkit.Sound;
 
