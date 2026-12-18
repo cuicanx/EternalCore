@@ -10,6 +10,7 @@ import com.eternalcode.core.feature.butcher.messages.ZHButcherMessages;
 import com.eternalcode.core.feature.chat.messages.ZHChatMessages;
 import com.eternalcode.core.feature.clear.messages.ZHClearMessages;
 import com.eternalcode.core.feature.container.messages.ZHContainerMessages;
+import com.eternalcode.core.feature.deathteleport.messages.ZHDeathTeleportMessages;
 import com.eternalcode.core.feature.deathmessage.messages.ZHDeathMessages;
 import com.eternalcode.core.feature.disposal.messages.ZHDisposalMessages;
 import com.eternalcode.core.feature.enchant.messages.ZHEnchantMessages;
@@ -30,9 +31,11 @@ import com.eternalcode.core.feature.itemedit.messages.ZHItemEditMessages;
 import com.eternalcode.core.feature.jail.messages.ZHJailMessages;
 import com.eternalcode.core.feature.joinmessage.messages.ZHJoinMessage;
 import com.eternalcode.core.feature.kill.messages.ZHKillMessages;
+import com.eternalcode.core.feature.lag.messages.ZHLagMessages;
 import com.eternalcode.core.feature.motd.messages.ZHMotdMessages;
 import com.eternalcode.core.feature.msg.messages.ZHMsgMessages;
 import com.eternalcode.core.feature.near.messages.ZHNearMessages;
+import com.eternalcode.core.feature.mobignore.messages.ZHMobIgnoreMessages;
 import com.eternalcode.core.feature.onlineplayers.messages.ZHOnlineMessages;
 import com.eternalcode.core.feature.ping.messages.ZHPingMessages;
 import com.eternalcode.core.feature.playtime.messages.ZHPlaytimeMessages;
@@ -47,6 +50,7 @@ import com.eternalcode.core.feature.skull.messages.ZHSkullMessages;
 import com.eternalcode.core.feature.spawn.messages.ZHSpawnMessages;
 import com.eternalcode.core.feature.speed.messages.ZHSpeedMessages;
 import com.eternalcode.core.feature.sudo.messages.ZHSudoMessages;
+import com.eternalcode.core.teleport.messages.ZHTeleportMessages;
 import com.eternalcode.core.feature.teleportoffline.ZHTeleportOfflineMessages;
 import com.eternalcode.core.feature.teleportrandomplayer.messages.ZHTeleportToRandomPlayerMessages;
 import com.eternalcode.core.feature.teleportrequest.messages.ZHTeleportRequestMessages;
@@ -54,502 +58,275 @@ import com.eternalcode.core.feature.time.messages.ZHTimeAndWeatherMessages;
 import com.eternalcode.core.feature.vanish.messages.ZHVanishMessages;
 import com.eternalcode.core.feature.warp.messages.ZHWarpMessages;
 import com.eternalcode.core.feature.whois.ZHWhoIsMessages;
-import eu.okaeri.configs.OkaeriConfig;
-import eu.okaeri.configs.annotation.Comment;
-import eu.okaeri.configs.annotation.Comments;
 import com.eternalcode.core.litecommand.argument.messages.ZHArgumentMessages;
-import com.eternalcode.core.teleport.messages.ZHTeleportMessages;
 import com.eternalcode.core.translation.AbstractTranslation;
 import com.eternalcode.core.translation.Language;
-import com.eternalcode.core.translation.Translation;
+import eu.okaeri.configs.OkaeriConfig;
+import eu.okaeri.configs.annotation.Comment;
 import java.io.File;
-import lombok.Generated;
+import lombok.Getter;
+import lombok.experimental.Accessors;
 
-public class ZHTranslation
-extends AbstractTranslation {
-    @Comments(value={@Comment(value={"#", "# zh_messages.yml - EternalCore \u4e2d\u6587\u7ffb\u8bd1", "#", "# \u5982\u679c\u4f60\u9700\u8981\u5e2e\u52a9\uff0c\u8bf7\u52a0\u5165\u6211\u4eec\u7684Discord\u6216GitHub Issues", "# Issues: https://github.com/EternalCodeTeam/EternalCore/issues", "# Discord: https://discord.gg/FQ7jmGBd6c", "#", " ", "# \u4f60\u53ef\u4ee5\u5728\u4efb\u4f55\u5730\u65b9\u4f7f\u7528MiniMessages\u683c\u5f0f\u6216\u6807\u51c6\u7684 &7, &e \u7b49\u683c\u5f0f", "# MiniMessages \u6587\u6863: https://docs.adventure.kyori.net/minimessage/format.html", "# MiniMessages \u5728\u7ebf\u751f\u6210\u5668: https://webui.adventure.kyori.net/", " "}), @Comment(value={"# \u547d\u4ee4\u53c2\u6570\u9519\u8bef\u63d0\u793a"})})
-    public ZHArgumentMessages argument = new ZHArgumentMessages();
-    @Comment(value={"# \u901a\u7528\u683c\u5f0f\u5316\u503c"})
-    public ZHFormatSection format = new ZHFormatSection();
-    @Comment(value={"# \u804a\u5929"})
-    public ZHChatMessages chat = new ZHChatMessages();
-    @Comment(value={"# \u7ba1\u7406\u804a\u5929"})
-    public ZHAdminChatMessages adminChat = new ZHAdminChatMessages();
-    @Comment(value={"# \u79c1\u4eba\u6d88\u606f"})
-    public ZHMsgMessages msg = new ZHMsgMessages();
-    @Comment(value={"# \u5e7f\u64ad"})
-    public ZHBroadcastMessages broadcast = new ZHBroadcastMessages();
-    @Comment(value={"# \u81ea\u52a8\u6d88\u606f"})
-    public ZHAutoMessageMessages autoMessage = new ZHAutoMessageMessages();
-    @Comment(value={"# \u73a9\u5bb6\u52a0\u5165\u6d88\u606f"})
-    public ZHJoinMessage join = new ZHJoinMessage();
-    @Comment(value={"# \u73a9\u5bb6\u79bb\u5f00\u6d88\u606f"})
-    public ZHQuitMessage quit = new ZHQuitMessage();
-    @Comment(value={"# MOTD"})
-    public ZHMotdMessages motd = new ZHMotdMessages();
-    @Comment(value={"# \u6b7b\u4ea1\u6d88\u606f"})
-    public ZHDeathMessages deathMessage = new ZHDeathMessages();
-    @Comment(value={"# \u6302\u673a (AFK)"})
-    public ZHAfkMessages afk = new ZHAfkMessages();
-    @Comment(value={"# \u5ffd\u7565\u73a9\u5bb6"})
-    public ZHIgnoreMessages ignore = new ZHIgnoreMessages();
-    @Comment(value={"# \u4f20\u9001"})
-    public ZHTeleportMessages teleport = new ZHTeleportMessages();
-    @Comment(value={"# \u4f20\u9001\u8bf7\u6c42 (TPA)"})
-    public ZHTeleportRequestMessages tpa = new ZHTeleportRequestMessages();
-    @Comment(value={"# \u4f20\u9001\u5230\u968f\u673a\u73a9\u5bb6"})
-    public ZHTeleportToRandomPlayerMessages teleportToRandomPlayer = new ZHTeleportToRandomPlayerMessages();
-    @Comment(value={"# \u968f\u673a\u4f20\u9001"})
-    public ZHRandomTeleportMessages randomTeleport = new ZHRandomTeleportMessages();
-    @Comment(value={"# \u8fd4\u56de\u4e0a\u4e00\u4f4d\u7f6e"})
-    public ZHBackMessages back = new ZHBackMessages();
-    @Comment(value={"# \u4f20\u9001\u5230\u79bb\u7ebf\u73a9\u5bb6"})
-    public ZHTeleportOfflineMessages teleportToOfflinePlayer = new ZHTeleportOfflineMessages();
-    @Comment(value={"# \u5bb6 (Home)"})
-    public ZHHomeMessages home = new ZHHomeMessages();
-    @Comment(value={"# \u5730\u6807 (Warp)"})
-    public ZHWarpMessages warp = new ZHWarpMessages();
-    @Comment(value={"# \u51fa\u751f\u70b9"})
-    public ZHSpawnMessages spawn = new ZHSpawnMessages();
-    @Comment(value={"# \u9644\u8fd1\u73a9\u5bb6"})
-    public ZHNearMessages near = new ZHNearMessages();
-    @Comment(value={"# \u6cbb\u7597"})
-    public ZHHealMessages heal = new ZHHealMessages();
-    @Comment(value={"# \u5582\u98df"})
-    public ZHFeedMessages feed = new ZHFeedMessages();
-    @Comment(value={"# \u98de\u884c"})
-    public ZHFlyMessages fly = new ZHFlyMessages();
-    @Comment(value={"# \u901f\u5ea6"})
-    public ZHSpeedMessages speed = new ZHSpeedMessages();
-    @Comment(value={"# \u65e0\u654c\u6a21\u5f0f"})
-    public ZHGodModeMessages godmode = new ZHGodModeMessages();
-    @Comment(value={"# \u51bb\u7ed3\u73a9\u5bb6"})
-    public ZHFreezeMessages freeze = new ZHFreezeMessages();
-    @Comment(value={"# \u9690\u8eab"})
-    public ZHVanishMessages vanish = new ZHVanishMessages();
-    @Comment(value={"# \u6e38\u620f\u6a21\u5f0f"})
-    public ZHGameModeMessages gamemode = new ZHGameModeMessages();
-    @Comment(value={"# \u65f6\u95f4\u548c\u5929\u6c14"})
-    public ZHTimeAndWeatherMessages timeAndWeather = new ZHTimeAndWeatherMessages();
-    @Comment(value={"# \u5ef6\u8fdf (Ping)"})
-    public ZHPingMessages ping = new ZHPingMessages();
-    @Comment(value={"# \u5728\u7ebf\u73a9\u5bb6"})
-    public ZHOnlineMessages online = new ZHOnlineMessages();
-    @Comment(value={"# \u73a9\u5bb6\u4fe1\u606f"})
-    public ZHWhoIsMessages whois = new ZHWhoIsMessages();
-    @Comment(value={"# \u6700\u540e\u5728\u7ebf\u65f6\u95f4"})
-    public ZHSeenMessages seen = new ZHSeenMessages();
-    @Comment(value={"# \u6e38\u620f\u65f6\u957f"})
-    public ZHPlaytimeMessages playtime = new ZHPlaytimeMessages();
-    @Comment(value={"# \u7ed9\u4e88\u7269\u54c1"})
-    public ZHGiveMessages give = new ZHGiveMessages();
-    @Comment(value={"# \u6e05\u7406\u80cc\u5305"})
-    public ZHClearMessages clear = new ZHClearMessages();
-    @Comment(value={"# \u5783\u573e\u6876"})
-    public ZHDisposalMessages disposal = new ZHDisposalMessages();
-    @Comment(value={"# \u5bb9\u5668"})
-    public ZHContainerMessages container = new ZHContainerMessages();
-    @Comment(value={"# \u8bbe\u7f6e\u680f\u4f4d"})
-    public ZHSetSlotMessages setSlot = new ZHSetSlotMessages();
-    @Comment(value={"# \u7269\u54c1\u7f16\u8f91"})
-    public ZHItemEditMessages itemEdit = new ZHItemEditMessages();
-    @Comment(value={"# \u9644\u9b54"})
-    public ZHEnchantMessages enchant = new ZHEnchantMessages();
-    @Comment(value={"# \u4fee\u590d"})
-    public ZHRepairMessages repair = new ZHRepairMessages();
-    @Comment(value={"# \u5934\u9885"})
-    public ZHSkullMessages skull = new ZHSkullMessages();
-    @Comment(value={"# \u544a\u793a\u724c\u7f16\u8f91"})
-    public ZHSignEditorMessages signEditor = new ZHSignEditorMessages();
-    @Comment(value={"# \u5f3a\u529b\u5de5\u5177"})
-    public ZHPowertoolMessages powertool = new ZHPowertoolMessages();
-    @Comment(value={"# \u51fb\u6740"})
-    public ZHKillMessages kill = new ZHKillMessages();
-    @Comment(value={"# \u70b9\u71c3"})
-    public ZHBurnMessages burn = new ZHBurnMessages();
-    @Comment(value={"# \u6e05\u9664\u751f\u7269"})
-    public ZHButcherMessages butcher = new ZHButcherMessages();
-    @Comment(value={"# \u76d1\u72f1"})
-    public ZHJailMessages jailSection = new ZHJailMessages();
-    @Comment(value={"# \u5f3a\u5236\u6267\u884c (Sudo)"})
-    public ZHSudoMessages sudo = new ZHSudoMessages();
-    @Comment(value={"# \u6c42\u52a9\u804a\u5929"})
-    public ZHHelpOpMessages helpOp = new ZHHelpOpMessages();
-    @Comment(value={"# \u8fdc\u53e4\u5b88\u536b\u8005\u6548\u679c"})
-    public ZHElderGuardianMessages elderGuardian = new ZHElderGuardianMessages();
-    @Comment(value={"# \u6f14\u793a\u753b\u9762"})
-    public ZHDemoScreenMessages demoScreen = new ZHDemoScreenMessages();
-    @Comment(value={"# \u672b\u5f71\u753b\u9762"})
-    public ZHEndScreenMessages endScreen = new ZHEndScreenMessages();
+@Getter
+@Accessors(fluent = true)
+public class ZHTranslation extends AbstractTranslation {
+
+    public ZHTranslation(Language language) {
+        super(language);
+    }
 
     public ZHTranslation() {
-        super(Language.ZH);
+        this(Language.ZH);
     }
+
+    @Comment({
+        "#",
+        "# This file is responsible for the English translation in eternalcore.",
+        "#",
+        "# If you need help with setup or have any questions related to EternalCore,",
+        "# join us in our discord, or write a request in the \"Issues\" tab on GitHub",
+        "#",
+        "# Issues: https://github.com/EternalCodeTeam/EternalCore/issues",
+        "# Discord: https://discord.gg/FQ7jmGBd6c",
+        "# Website: https://eternalcode.pl/",
+        "# SourceCode: https://github.com/EternalCodeTeam/EternalCore",
+    })
+    @Comment({
+        " ",
+        "# You can use MiniMessages formatting everywhere, or standard &7, &e etc.",
+        "# More information about MiniMessages: https://docs.adventure.kyori.net/minimessage/format.html",
+        "# You can use the web generator to generate and preview messages: https://webui.adventure.kyori.net/",
+        "#",
+        "# The new notification system supports various formats and options:",
+        "#",
+        "# Examples:",
+        "#",
+        "# example: []",
+        "#",
+        "# example: \"Hello world\"",
+        "#",
+        "# example:",
+        "#   - \"Hello\"",
+        "#   - \"world\"",
+        "#",
+        "# example:",
+        "#   title: \"Hello world\"",
+        "#   subtitle: \"Subtitle\"",
+        "#   times: \"1s 2s 1s\"",
+        "#",
+        "# example:",
+        "#   subtitle: \"Subtitle\"",
+        "#   chat: \"Death message\"",
+        "#",
+        "# example:",
+        "#   actionbar: \"Hello world\"",
+        "#   chat:",
+        "#     - \"Hello\"",
+        "#     - \"world\"",
+        "#",
+        "# example:",
+        "#   actionbar: \"Hello world\"",
+        "#   # https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Sound.html ",
+        "#   sound: \"ZHTITY_PLAYER_LEVELUP 2.0 1.0\"",
+        "#",
+        "# example:",
+        "#   actionbar: \"Hello world\"",
+        "#   # Sound categories: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/SoundCategory.html",
+        "#   sound: \"ZHTITY_PLAYER_LEVELUP WEATHER 2.0 1.0\" # If you want to play a sound in a certain category, for example if a player has the sound category \"WEATHER\" in the game settings set to 0%, the sound will not play.",
+        "#",
+        "# example:",
+        "#   titleHide: true # This clearing the title from the screen, example if other plugin send title you can clear it with this for any action",
+        "#",
+        " "
+    })
+    @Comment("# Command arguments")
+    public ZHArgumentMessages argument = new ZHArgumentMessages();
+
+    @Comment("# General value formatting")
+    public ZHFormatSection format = new ZHFormatSection();
+
+    @Getter
+    public static class ZHFormatSection extends OkaeriConfig implements Format {
+        public String enable = "<green>启用";
+        public String disable = "<red>禁用";
+    }
+
+    @Comment("# Chat")
+    public ZHChatMessages chat = new ZHChatMessages();
+
+    @Comment("# Admin chat")
+    public ZHAdminChatMessages adminChat = new ZHAdminChatMessages();
+
+    @Comment("# Private messages")
+    public ZHMsgMessages msg = new ZHMsgMessages();
+
+    @Comment("# Broadcast")
+    public ZHBroadcastMessages broadcast = new ZHBroadcastMessages();
+
+    @Comment("# Auto messages")
+    public ZHAutoMessageMessages autoMessage = new ZHAutoMessageMessages();
+
+    @Comment("# Join message")
+    public ZHJoinMessage join = new ZHJoinMessage();
+
+    @Comment("# Quit message")
+    public ZHQuitMessage quit = new ZHQuitMessage();
+
+    @Comment("# MOTD (Message of the Day)")
+    public ZHMotdMessages motd = new ZHMotdMessages();
+
+    @Comment("# Death messages")
+    public ZHDeathMessages deathMessage = new ZHDeathMessages();
+
+    @Comment("# AFK")
+    public ZHAfkMessages afk = new ZHAfkMessages();
+
+    @Comment("# Ignore")
+    public ZHIgnoreMessages ignore = new ZHIgnoreMessages();
+
+    @Comment("# Teleportation")
+    public ZHTeleportMessages teleport = new ZHTeleportMessages();
+
+    @Comment("# Teleport requests (TPA)")
+    public ZHTeleportRequestMessages tpa = new ZHTeleportRequestMessages();
+
+    @Comment("# Teleport to random player")
+    public ZHTeleportToRandomPlayerMessages teleportToRandomPlayer = new ZHTeleportToRandomPlayerMessages();
+
+    @Comment("# Random teleport")
+    public ZHRandomTeleportMessages randomTeleport = new ZHRandomTeleportMessages();
+
+    @Comment("# Back")
+    public ZHBackMessages back = new ZHBackMessages();
+
+    @Comment("# Automatic teleportation back to the last death location after respawning")
+    public ZHDeathTeleportMessages deathTeleport = new ZHDeathTeleportMessages();
+
+    @Comment("# Teleport to offline players")
+    public ZHTeleportOfflineMessages teleportToOfflinePlayer = new ZHTeleportOfflineMessages();
+
+    @Comment("# Home")
+    public ZHHomeMessages home = new ZHHomeMessages();
+
+    @Comment("# Warp")
+    public ZHWarpMessages warp = new ZHWarpMessages();
+
+    @Comment("# Spawn")
+    public ZHSpawnMessages spawn = new ZHSpawnMessages();
+
+    @Comment("# Near")
+    public ZHNearMessages near = new ZHNearMessages();
+
+    @Comment("# No Target")
+    public ZHMobIgnoreMessages noTarget = new ZHMobIgnoreMessages();
+
+    @Comment("# Heal")
+    public ZHHealMessages heal = new ZHHealMessages();
+
+    @Comment("# Feed")
+    public ZHFeedMessages feed = new ZHFeedMessages();
+
+    @Comment("# Fly")
+    public ZHFlyMessages fly = new ZHFlyMessages();
+
+    @Comment("# Speed")
+    public ZHSpeedMessages speed = new ZHSpeedMessages();
+
+    @Comment("# God mode")
+    public ZHGodModeMessages godmode = new ZHGodModeMessages();
+
+    @Comment("# Freeze")
+    public ZHFreezeMessages freeze = new ZHFreezeMessages();
+
+    @Comment("# Vanish")
+    public ZHVanishMessages vanish = new ZHVanishMessages();
+
+    @Comment("# Game mode")
+    public ZHGameModeMessages gamemode = new ZHGameModeMessages();
+
+    @Comment("# Time and weather")
+    public ZHTimeAndWeatherMessages timeAndWeather = new ZHTimeAndWeatherMessages();
+
+    @Comment("# Ping")
+    public ZHPingMessages ping = new ZHPingMessages();
+
+    @Comment("# Online players")
+    public ZHOnlineMessages online = new ZHOnlineMessages();
+
+    @Comment("# Player information")
+    public ZHWhoIsMessages whois = new ZHWhoIsMessages();
+
+    @Comment("# Last seen")
+    public ZHSeenMessages seen = new ZHSeenMessages();
+
+    @Comment("# Playtime")
+    public ZHPlaytimeMessages playtime = new ZHPlaytimeMessages();
+
+    @Comment("# Give items")
+    public ZHGiveMessages give = new ZHGiveMessages();
+
+    @Comment("# Clear inventory")
+    public ZHClearMessages clear = new ZHClearMessages();
+
+    @Comment("# Disposal")
+    public ZHDisposalMessages disposal = new ZHDisposalMessages();
+
+    @Comment("# Containers")
+    public ZHContainerMessages container = new ZHContainerMessages();
+
+    @Comment("# Set slot")
+    public ZHSetSlotMessages setSlot = new ZHSetSlotMessages();
+
+    @Comment("# Item edit")
+    public ZHItemEditMessages itemEdit = new ZHItemEditMessages();
+
+    @Comment("# Enchant")
+    public ZHEnchantMessages enchant = new ZHEnchantMessages();
+
+    @Comment("# Repair")
+    public ZHRepairMessages repair = new ZHRepairMessages();
+
+    @Comment("# Skull")
+    public ZHSkullMessages skull = new ZHSkullMessages();
+
+    @Comment("# Sign editor")
+    public ZHSignEditorMessages signEditor = new ZHSignEditorMessages();
+
+    @Comment("# Powertool")
+    public ZHPowertoolMessages powertool = new ZHPowertoolMessages();
+
+    @Comment("# Kill")
+    public ZHKillMessages kill = new ZHKillMessages();
+
+    @Comment("# Burn")
+    public ZHBurnMessages burn = new ZHBurnMessages();
+
+    @Comment("# Butcher")
+    public ZHButcherMessages butcher = new ZHButcherMessages();
+
+    @Comment("# Jail")
+    public ZHJailMessages jailSection = new ZHJailMessages();
+
+    @Comment("# Sudo")
+    public ZHSudoMessages sudo = new ZHSudoMessages();
+
+    @Comment("# Help chat")
+    public ZHHelpOpMessages helpOp = new ZHHelpOpMessages();
+
+    @Comment("# Elder Guardian")
+    public ZHElderGuardianMessages elderGuardian = new ZHElderGuardianMessages();
+
+    @Comment("# Demo Screen")
+    public ZHDemoScreenMessages demoScreen = new ZHDemoScreenMessages();
+
+    @Comment("# End Screen")
+    public ZHEndScreenMessages endScreen = new ZHEndScreenMessages();
+
+    @Comment("# Lag")
+    public ZHLagMessages lag = new ZHLagMessages();
 
     @Override
     public File getConfigFile(File dataFolder) {
-        return new File(dataFolder, "lang" + File.separator + "zh_messages.yml");
-    }
-
-    @Override
-    @Generated
-    public ZHArgumentMessages argument() {
-        return this.argument;
-    }
-
-    @Override
-    @Generated
-    public ZHFormatSection format() {
-        return this.format;
-    }
-
-    @Override
-    @Generated
-    public ZHChatMessages chat() {
-        return this.chat;
-    }
-
-    @Override
-    @Generated
-    public ZHAdminChatMessages adminChat() {
-        return this.adminChat;
-    }
-
-    @Override
-    @Generated
-    public ZHMsgMessages msg() {
-        return this.msg;
-    }
-
-    @Override
-    @Generated
-    public ZHBroadcastMessages broadcast() {
-        return this.broadcast;
-    }
-
-    @Override
-    @Generated
-    public ZHAutoMessageMessages autoMessage() {
-        return this.autoMessage;
-    }
-
-    @Override
-    @Generated
-    public ZHJoinMessage join() {
-        return this.join;
-    }
-
-    @Override
-    @Generated
-    public ZHQuitMessage quit() {
-        return this.quit;
-    }
-
-    @Override
-    @Generated
-    public ZHMotdMessages motd() {
-        return this.motd;
-    }
-
-    @Override
-    @Generated
-    public ZHDeathMessages deathMessage() {
-        return this.deathMessage;
-    }
-
-    @Override
-    @Generated
-    public ZHAfkMessages afk() {
-        return this.afk;
-    }
-
-    @Override
-    @Generated
-    public ZHIgnoreMessages ignore() {
-        return this.ignore;
-    }
-
-    @Override
-    @Generated
-    public ZHTeleportMessages teleport() {
-        return this.teleport;
-    }
-
-    @Override
-    @Generated
-    public ZHTeleportRequestMessages tpa() {
-        return this.tpa;
-    }
-
-    @Override
-    @Generated
-    public ZHTeleportToRandomPlayerMessages teleportToRandomPlayer() {
-        return this.teleportToRandomPlayer;
-    }
-
-    @Override
-    @Generated
-    public ZHRandomTeleportMessages randomTeleport() {
-        return this.randomTeleport;
-    }
-
-    @Override
-    @Generated
-    public ZHBackMessages back() {
-        return this.back;
-    }
-
-    @Override
-    @Generated
-    public ZHTeleportOfflineMessages teleportToOfflinePlayer() {
-        return this.teleportToOfflinePlayer;
-    }
-
-    @Override
-    @Generated
-    public ZHHomeMessages home() {
-        return this.home;
-    }
-
-    @Override
-    @Generated
-    public ZHWarpMessages warp() {
-        return this.warp;
-    }
-
-    @Override
-    @Generated
-    public ZHSpawnMessages spawn() {
-        return this.spawn;
-    }
-
-    @Override
-    @Generated
-    public ZHNearMessages near() {
-        return this.near;
-    }
-
-    @Override
-    @Generated
-    public ZHHealMessages heal() {
-        return this.heal;
-    }
-
-    @Override
-    @Generated
-    public ZHFeedMessages feed() {
-        return this.feed;
-    }
-
-    @Override
-    @Generated
-    public ZHFlyMessages fly() {
-        return this.fly;
-    }
-
-    @Override
-    @Generated
-    public ZHSpeedMessages speed() {
-        return this.speed;
-    }
-
-    @Override
-    @Generated
-    public ZHGodModeMessages godmode() {
-        return this.godmode;
-    }
-
-    @Override
-    @Generated
-    public ZHFreezeMessages freeze() {
-        return this.freeze;
-    }
-
-    @Override
-    @Generated
-    public ZHVanishMessages vanish() {
-        return this.vanish;
-    }
-
-    @Override
-    @Generated
-    public ZHGameModeMessages gamemode() {
-        return this.gamemode;
-    }
-
-    @Override
-    @Generated
-    public ZHTimeAndWeatherMessages timeAndWeather() {
-        return this.timeAndWeather;
-    }
-
-    @Override
-    @Generated
-    public ZHPingMessages ping() {
-        return this.ping;
-    }
-
-    @Override
-    @Generated
-    public ZHOnlineMessages online() {
-        return this.online;
-    }
-
-    @Override
-    @Generated
-    public ZHWhoIsMessages whois() {
-        return this.whois;
-    }
-
-    @Override
-    @Generated
-    public ZHSeenMessages seen() {
-        return this.seen;
-    }
-
-    @Override
-    @Generated
-    public ZHPlaytimeMessages playtime() {
-        return this.playtime;
-    }
-
-    @Override
-    @Generated
-    public ZHGiveMessages give() {
-        return this.give;
-    }
-
-    @Override
-    @Generated
-    public ZHClearMessages clear() {
-        return this.clear;
-    }
-
-    @Override
-    @Generated
-    public ZHDisposalMessages disposal() {
-        return this.disposal;
-    }
-
-    @Override
-    @Generated
-    public ZHContainerMessages container() {
-        return this.container;
-    }
-
-    @Override
-    @Generated
-    public ZHSetSlotMessages setSlot() {
-        return this.setSlot;
-    }
-
-    @Override
-    @Generated
-    public ZHItemEditMessages itemEdit() {
-        return this.itemEdit;
-    }
-
-    @Override
-    @Generated
-    public ZHEnchantMessages enchant() {
-        return this.enchant;
-    }
-
-    @Override
-    @Generated
-    public ZHRepairMessages repair() {
-        return this.repair;
-    }
-
-    @Override
-    @Generated
-    public ZHSkullMessages skull() {
-        return this.skull;
-    }
-
-    @Override
-    @Generated
-    public ZHSignEditorMessages signEditor() {
-        return this.signEditor;
-    }
-
-    @Override
-    @Generated
-    public ZHPowertoolMessages powertool() {
-        return this.powertool;
-    }
-
-    @Override
-    @Generated
-    public ZHKillMessages kill() {
-        return this.kill;
-    }
-
-    @Override
-    @Generated
-    public ZHBurnMessages burn() {
-        return this.burn;
-    }
-
-    @Override
-    @Generated
-    public ZHButcherMessages butcher() {
-        return this.butcher;
-    }
-
-    @Override
-    @Generated
-    public ZHJailMessages jailSection() {
-        return this.jailSection;
-    }
-
-    @Override
-    @Generated
-    public ZHSudoMessages sudo() {
-        return this.sudo;
-    }
-
-    @Override
-    @Generated
-    public ZHHelpOpMessages helpOp() {
-        return this.helpOp;
-    }
-
-    @Override
-    @Generated
-    public ZHElderGuardianMessages elderGuardian() {
-        return this.elderGuardian;
-    }
-
-    @Override
-    @Generated
-    public ZHDemoScreenMessages demoScreen() {
-        return this.demoScreen;
-    }
-
-    @Override
-    @Generated
-    public ZHEndScreenMessages endScreen() {
-        return this.endScreen;
-    }
-
-    public static class ZHFormatSection
-    extends OkaeriConfig
-    implements Translation.Format {
-        public String enable = "<green>\u542f\u7528";
-        public String disable = "<red>\u7981\u7528";
-
-        @Override
-        @Generated
-        public String enable() {
-            return this.enable;
-        }
-
-        @Override
-        @Generated
-        public String disable() {
-            return this.disable;
-        }
+        return new File(dataFolder, "lang" + File.separator + "en_messages.yml");
     }
 }
-
